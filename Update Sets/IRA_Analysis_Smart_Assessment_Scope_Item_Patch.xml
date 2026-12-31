@@ -1,0 +1,720 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unload unload_date="2026-12-31 02:59:37">
+  <sys_remote_update_set action="INSERT_OR_UPDATE">
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <application_name>IRA Analysis</application_name>
+    <application_scope>x_snc_ira_analysis</application_scope>
+    <application_version>0.0.1</application_version>
+    <collisions />
+    <commit_date />
+    <deleted />
+    <description>Resolve Smart Assessment instances through IRA scope items and questionnaire links. Includes two read privileges.</description>
+    <inserted />
+    <name>IRA Analysis - Smart Assessment scope item lookup</name>
+    <origin_sys_id />
+    <parent display_value="" />
+    <release_date />
+    <remote_base_update_set display_value="" />
+    <remote_parent_id />
+    <remote_sys_id>01d9d3e9553f4a5f8930e92d4aab3c44</remote_sys_id>
+    <state>loaded</state>
+    <summary />
+    <sys_class_name>sys_remote_update_set</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 02:59:37</sys_created_on>
+    <sys_id>9800949622d14aeaa6b159046d4c6d66</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 02:59:37</sys_updated_on>
+    <update_set display_value="" />
+    <update_source display_value="" />
+    <updated />
+  </sys_remote_update_set>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <category>customer</category>
+    <comments />
+    <name>sys_scope_privilege_184a03e473ad5f5821a3f2ec4ab8b76e</name>
+    <payload>&lt;?xml version="1.0"?&gt;
+&lt;record_update table="sys_scope_privilege"&gt;
+  &lt;sys_scope_privilege action="INSERT_OR_UPDATE" apply_defaults="true"&gt;
+    &lt;sys_id&gt;184a03e473ad5f5821a3f2ec4ab8b76e&lt;/sys_id&gt;
+    &lt;sys_scope display_value="x_snc_ira_analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_scope&gt;
+    &lt;sys_update_name&gt;sys_scope_privilege_184a03e473ad5f5821a3f2ec4ab8b76e&lt;/sys_update_name&gt;
+    &lt;operation&gt;read&lt;/operation&gt;
+    &lt;source_scope&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/source_scope&gt;
+    &lt;status&gt;allowed&lt;/status&gt;
+    &lt;target_name&gt;sn_smart_asmt_m2m_instance_scope_item&lt;/target_name&gt;
+    &lt;target_scope&gt;b452c241ff0121104a47ffda03cb14ff&lt;/target_scope&gt;
+    &lt;target_type&gt;sys_db_object&lt;/target_type&gt;
+  &lt;/sys_scope_privilege&gt;
+&lt;/record_update&gt;</payload>
+    <payload_hash>2025029691</payload_hash>
+    <remote_update_set display_value="IRA Analysis - Smart Assessment scope item lookup">9800949622d14aeaa6b159046d4c6d66</remote_update_set>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 02:59:37</sys_created_on>
+    <sys_id>7e03d7b3fc01467cbe263fbdb741eab4</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 02:59:37</sys_updated_on>
+    <sys_recorded_at>1a2ca09eca40000001</sys_recorded_at>
+    <table />
+    <target_name>Cross scope privilege</target_name>
+    <type>Cross scope privilege</type>
+    <update_domain>global</update_domain>
+    <update_guid>20d434aae50842159a2d428dbddbaa9d</update_guid>
+    <update_guid_history>20d434aae50842159a2d428dbddbaa9d:2025029691</update_guid_history>
+    <update_set display_value="" />
+    <view />
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <category>customer</category>
+    <comments />
+    <name>sys_scope_privilege_604a03e473ad5f5821a3f2ec4ab8b7a2</name>
+    <payload>&lt;?xml version="1.0"?&gt;
+&lt;record_update table="sys_scope_privilege"&gt;
+  &lt;sys_scope_privilege action="INSERT_OR_UPDATE" apply_defaults="true"&gt;
+    &lt;sys_id&gt;604a03e473ad5f5821a3f2ec4ab8b7a2&lt;/sys_id&gt;
+    &lt;sys_scope display_value="x_snc_ira_analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_scope&gt;
+    &lt;sys_update_name&gt;sys_scope_privilege_604a03e473ad5f5821a3f2ec4ab8b7a2&lt;/sys_update_name&gt;
+    &lt;operation&gt;read&lt;/operation&gt;
+    &lt;source_scope&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/source_scope&gt;
+    &lt;status&gt;allowed&lt;/status&gt;
+    &lt;target_name&gt;sn_smart_asmt_scope_item&lt;/target_name&gt;
+    &lt;target_scope&gt;b452c241ff0121104a47ffda03cb14ff&lt;/target_scope&gt;
+    &lt;target_type&gt;sys_db_object&lt;/target_type&gt;
+  &lt;/sys_scope_privilege&gt;
+&lt;/record_update&gt;</payload>
+    <payload_hash>-952306782</payload_hash>
+    <remote_update_set display_value="IRA Analysis - Smart Assessment scope item lookup">9800949622d14aeaa6b159046d4c6d66</remote_update_set>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 02:59:37</sys_created_on>
+    <sys_id>c7b5699149c24193ad4171932f3fc762</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 02:59:37</sys_updated_on>
+    <sys_recorded_at>1a2ca09eca40000002</sys_recorded_at>
+    <table />
+    <target_name>Cross scope privilege</target_name>
+    <type>Cross scope privilege</type>
+    <update_domain>global</update_domain>
+    <update_guid>63e50f4d97cd4fd4b60fb749f96a775c</update_guid>
+    <update_guid_history>63e50f4d97cd4fd4b60fb749f96a775c:-952306782</update_guid_history>
+    <update_set display_value="" />
+    <view />
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <category>customer</category>
+    <comments />
+    <name>sys_script_include_796f35506b9a4977bf7087c969b6f0cf</name>
+    <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_script_include"&gt;
+    &lt;sys_script_include action="INSERT_OR_UPDATE"&gt;
+        &lt;access&gt;package_private&lt;/access&gt;
+        &lt;active&gt;true&lt;/active&gt;
+        &lt;api_name&gt;x_snc_ira_analysis.IRAAnalysis&lt;/api_name&gt;
+        &lt;caller_access/&gt;
+        &lt;client_callable&gt;false&lt;/client_callable&gt;
+        &lt;description/&gt;
+        &lt;mobile_callable&gt;false&lt;/mobile_callable&gt;
+        &lt;name&gt;IRAAnalysis&lt;/name&gt;
+        &lt;sandbox_callable&gt;false&lt;/sandbox_callable&gt;
+        &lt;script&gt;&lt;![CDATA[var IRAAnalysis = Class.create();
+IRAAnalysis.prototype = {
+    // Only code-defined reasons, technical names and counts may reach the report.
+    _stopInventory: function (reason) {
+        if (this._inventory) this._inventory.reason=reason;
+        throw Error(reason);
+    },
+
+    _inventoryMessage: function () {
+        var d=this._inventory;
+        var where='Smart Assessment';
+        if (d.link) where+=' link '+d.link;
+        if (d.question) where+=', question row '+d.question;
+        return 'NOT REVIEWED. '+where+'. '+(d.reason || 'Failed to '+d.operation)+'. Manual review required.';
+    },
+
+    _id: function (ref) {
+        var id = String(ref &amp;&amp; typeof ref.getUniqueValue === 'function' ? ref.getUniqueValue() : ref);
+        if (!/^[a-f0-9]{32}$/.test(id)) throw Error('Invalid reference');
+        return id;
+    },
+
+    _read: function (table, ref) {
+        if (this._inventory) {
+            this._inventory.operation='read '+table;
+            if (!ref || !/^[a-f0-9]{32}$/.test(String(ref)))
+                this._stopInventory((ref ? 'Invalid' : 'Empty')+' reference to '+table);
+        }
+        var row = new GlideRecordSecure(table);
+        if (!row.get(this._id(ref)) || !row.canRead()) this._stopInventory('Missing or unreadable record in '+table);
+        return row;
+    },
+
+    _field: function (row, field) {
+        var name=field;
+        if (this._inventory) {
+            name=row.getTableName()+'.'+field;
+            this._inventory.operation='read '+name;
+        }
+        if (!row.isValidField(field)) this._stopInventory('Missing field '+name);
+        if (!row.getElement(field).canRead()) this._stopInventory('Read denied for '+name);
+        var v = row.getValue(field);
+        return v == null ? '' : String(v);
+    },
+
+    _yes: function (v) { return v === '1' || v === 'true'; },
+
+    // Convert the supported Knowledge HTML subset to text and pipe tables.
+    // No DOM, remote resource loading, or execution of article markup.
+    _htmlMarkdown: function (html) {
+        var named={amp:'&amp;',lt:'&lt;',gt:'&gt;',quot:'"',apos:"'",nbsp:' ',ensp:' ',emsp:' ',
+            ndash:'\u2013',mdash:'\u2014',lsquo:'\u2018',rsquo:'\u2019',ldquo:'\u201c',rdquo:'\u201d',
+            bull:'\u2022',hellip:'\u2026',le:'\u2264',ge:'\u2265',times:'\u00d7',shy:''};
+        function decode(s) {
+            return s.replace(/&amp;(#x[\da-f]+|#\d+|[a-z]+);/gi,function(all,k){
+                if (k.charAt(0)!=='#') return Object.prototype.hasOwnProperty.call(named,k)?named[k]:all;
+                var hex=k.charAt(1).toLowerCase()==='x', n=parseInt(k.slice(hex?2:1),hex?16:10);
+                if (!n || n&gt;1114111 || (n&gt;=55296 &amp;&amp; n&lt;=57343)) return all;
+                if (n&lt;65536) return String.fromCharCode(n);
+                n-=65536;
+                return String.fromCharCode(55296+(n&gt;&gt;10),56320+(n&amp;1023));
+            }).replace(/[\u200b\ufeff]/g,'').replace(/\s+/g,' ');
+        }
+        var lines=[], line='', rows=null, row=null, cell=null, caption=false;
+        function flush() {
+            if (cell!==null) { cell+=' '; return; }
+            var v=line.trim();
+            if (v &amp;&amp; !/^(?:#{1,6}|-)$/.test(v)) lines.push(v);
+            else if (v) return;
+            line='';
+        }
+        function invalid() { throw Error('Unsupported HTML table layout'); }
+        function finishCell() {
+            if (cell===null) return;
+            if (!row) invalid();
+            row.push(cell.replace(/\s+/g,' ').trim().replace(/\|/g,'&amp;#124;'));
+            cell=null;
+        }
+        function finishRow() {
+            finishCell();
+            if (!row) return;
+            if (!row.length || (rows.length &amp;&amp; rows[0].length!==row.length)) invalid();
+            rows.push(row);
+            row=null;
+        }
+        html=html.replace(/&lt;!--[\s\S]*?--&gt;/g,'')
+            .replace(/&lt;(script|style|head|iframe|template|noscript)\b[^&gt;]*&gt;[\s\S]*?&lt;\/\1\s*&gt;/gi,'');
+        if (/&lt;(?:script|style|head|iframe|template|noscript)\b|&lt;!--/i.test(html)) throw Error('Incomplete HTML');
+        var token=/&lt;\/?[a-z][\w:-]*(?:"[^"]*"|'[^']*'|[^'"&lt;&gt;])*&gt;|&lt;![^&gt;]*&gt;|[^&lt;]+|&lt;/gi, m;
+        while ((m=token.exec(html))) {
+            var s=m[0], tag=/^&lt;(\/?)([\w:-]+)/.exec(s);
+            if (!tag) {
+                if (s.indexOf('&lt;!')===0) continue;
+                var text=decode(s);
+                if (cell!==null) cell+=text;
+                else if (rows &amp;&amp; !caption) { if (text.trim()) invalid(); }
+                else line+=text;
+                continue;
+            }
+            var close=!!tag[1], t=tag[2].toLowerCase();
+            if (t==='table') {
+                if (!close) {
+                    if (rows) invalid();
+                    flush(); rows=[];
+                } else {
+                    if (!rows || caption) invalid();
+                    finishRow();
+                    if (!rows.length) invalid();
+                    rows.forEach(function(r,i){
+                        lines.push('| '+r.join(' | ')+' |');
+                        if (!i) lines.push('| '+r.map(function(){return '---';}).join(' | ')+' |');
+                    });
+                    rows=null;
+                }
+            } else if (t==='caption') {
+                caption=!close;
+                if (close) flush();
+            } else if (t==='tr') {
+                if (!rows) invalid();
+                finishRow();
+                if (!close) row=[];
+            } else if (t==='td' || t==='th') {
+                if (!row) invalid();
+                finishCell();
+                if (!close) {
+                    var spans=s.match(/\b(?:row|col)span\s*=\s*(?:"[^"]*"|'[^']*'|[^\s&gt;]+)/gi)||[];
+                    spans.forEach(function(a){if (!/=\s*["']?1["']?$/.test(a)) invalid();});
+                    cell='';
+                }
+            } else if (/^(p|div|br|hr|section|article|blockquote|ul|ol|li|h[1-6])$/.test(t)) {
+                flush();
+                if (!close &amp;&amp; cell===null) {
+                    if (t==='li') line='- ';
+                    if (/^h\d$/.test(t)) line=new Array(Number(t.charAt(1))+1).join('#')+' ';
+                }
+            }
+        }
+        if (rows) invalid();
+        flush();
+        return lines.join('\n');
+    },
+
+    _article: function (ref) {
+        var kb = this._read('kb_knowledge', ref), self = this;
+        function value(name) { return self._field(kb,name); }
+        var until = value('valid_to');
+        if (!this._yes(value('active')) || value('workflow_state') !== 'published' ||
+            !this._yes(value('latest')) || (until &amp;&amp; until &lt; new GlideDate().getValue()))
+            throw Error('Check publication and version');
+        var format=value('article_type'), field='markdown', source=kb;
+        if (format==='text' || format==='html') {
+            field=String(gs.getProperty('x_snc_ira_analysis.html_field','text')).trim();
+            if (!/^[a-z][a-z0-9_]*$/.test(field)) throw Error('Invalid HTML field name');
+            if (!kb.isValidField(field)) {
+                var table=value('sys_class_name');
+                if (table==='kb_knowledge' || !/^[a-z][a-z0-9_]+$/.test(table)) throw Error('Invalid article class or field');
+                source=this._read(table,ref);
+            }
+        } else if (format!=='markdown') {
+            throw Error('Unmapped article format');
+        }
+        var body = this._field(source,field);
+        if (format!=='markdown') body=this._htmlMarkdown(body);
+        if (!body.replace(/&lt;[^&gt;]*&gt;|&amp;nbsp;|\s/gi,'')) throw Error('Empty article');
+        return {id:this._id(ref), version:value('version'), updated:value('sys_updated_on'), field:field, body:body};
+    },
+
+    _answer: function (row) {
+        if (!this._yes(this._field(row,'is_responded'))) return {state:'unanswered'};
+        var ids = this._field(row,'selected_response_options'), self = this;
+        if (ids) {
+            var choices = ids.split(',').map(function (id) {
+                var option = self._read('sn_smart_asmt_response_option',id);
+                if (self._field(option,'question') !== self._field(row,'assessment_question')) self._stopInventory('Selected option belongs to another question');
+                return self._first(option,['text_label','number_label','date_label','currency_label']);
+            });
+            return {state:'answered',answer:choices};
+        }
+        return {state:'answered',answer:this._first(row,['text_response','number_response','date_response','date_time_response','currency_response'])};
+    },
+
+    _first: function (row, fields) {
+        for (var i=0;i&lt;fields.length;i++) {
+            var value = this._field(row,fields[i]);
+            if (value.trim()) return value;
+        }
+        this._stopInventory('No supported value found in '+fields.join(', '));
+    },
+
+    _visible: function (row, definition) {
+        if (!this._yes(this._field(definition,'enable_visibility_condition'))) return true;
+        var result = this._read('sn_smart_asmt_condition_result_set',this._field(row,'visibility_result'));
+        var v = this._field(result,'result');
+        if (!/^(0|1|false|true)$/.test(v)) this._stopInventory('Visibility result is not a boolean');
+        return this._yes(v);
+    },
+
+    _header: function (row) {
+        var vendor=this._field(row,'vendor'), ref=this._field(row,'engagement');
+        var engagement=ref ? this._read('sn_vdr_risk_asmt_vendor_engagement',ref) : null;
+        var tier=null;
+        if (engagement) {
+            try {
+                var choice=this._field(engagement,'vendor_tier');
+                if (choice) tier=this._field(this._read('sn_grc_choice',choice),'label').trim() || null;
+            } catch (unavailableTier) {
+                // Optional. Never substitute the assessment tier or bypass field access.
+                tier=null;
+            }
+        }
+        return {assessment:this._field(row,'number'),
+            supplier:vendor ? this._field(this._read('core_company',vendor),'name').trim() : '',
+            engagement:engagement ? this._field(engagement,'name').trim() : '',
+            description:engagement ? this._field(engagement,'u_description').trim() : '',
+            tier:tier};
+    },
+
+    _path: function (row,def,instance) {
+        var path=[], visited={}, ref=this._field(row,'section_instance');
+        while (ref) {
+            if (visited[ref]) this._stopInventory('Section parent cycle');
+            visited[ref]=true;
+            var section=this._read('sn_smart_asmt_section_instance',ref);
+            if (this._field(section,'assessment_instance')!==instance) this._stopInventory('Section belongs to another instance');
+            var key=this._field(section,'assessment_section');
+            if (!path.length &amp;&amp; key!==this._field(def,'section')) this._stopInventory('Question definition and section do not match');
+            path.unshift(this._field(this._read('sn_smart_asmt_section',key),'name'));
+            ref=this._field(section,'parent');
+        }
+        if (!path.length || path.indexOf('')&gt;=0) this._stopInventory('Missing section or blank section name');
+        return path;
+    },
+
+    _question: function (row,def,instance) {
+        var q=this._answer(row);
+        q.path=this._path(row,def,instance);
+        q.question=this._field(def,'label');
+        if (!q.question) this._stopInventory('Blank question label');
+        q.guidance=this._field(def,'guidance_statement') || this._field(def,'guidance_text');
+        q.rationale=this._field(row,'justification');
+        q.visibility='shown';
+        q.evidenceField=Number(this._field(row,'comment_count'))&gt;0 ? 'comment_count' :
+            (Number(this._field(row,'attachment_count'))&gt;0 ? 'attachment_count' : '');
+        return q;
+    },
+
+    _linkedInstances: function (assessment, d) {
+        var ira=this._id(assessment), ids=[], seen={};
+        d.operation='query sn_vdr_risk_asmt_m2m_tiering_sae_template';
+        var links=new GlideRecordSecure('sn_vdr_risk_asmt_m2m_tiering_sae_template');
+        links.addQuery('vdr_tiering_assessment',ira);
+        links.orderBy('sys_id');
+        links.query();
+        while (links.next()) {
+            d.link=ids.length+1;
+            var id=this._field(links,'sae_questionnaire_instance');
+            if (!id) this._stopInventory('Empty sae_questionnaire_instance');
+            if (!/^[a-f0-9]{32}$/.test(id)) this._stopInventory('Invalid sae_questionnaire_instance reference');
+            if (seen[id]) this._stopInventory('Duplicate instance already referenced by link '+seen[id]);
+            seen[id]=d.link;
+            ids.push(id);
+        }
+
+        // A scope item is a document reference. Verify both halves before using its links.
+        d.link=0;
+        d.operation='query sn_smart_asmt_scope_item';
+        var tables=['sn_vdr_risk_asmt_internal_assessment','sn_vdr_risk_asmt_vdr_tiering_assessment'];
+        var scopeId, scopes=new GlideRecordSecure('sn_smart_asmt_scope_item');
+        scopes.addQuery('record',ira);
+        scopes.addQuery('table','IN',tables.join(','));
+        scopes.orderBy('sys_id');
+        scopes.query();
+        while (scopes.next()) {
+            if (this._field(scopes,'record')!==ira || tables.indexOf(this._field(scopes,'table'))&lt;0)
+                this._stopInventory('Scope item does not match the current assessment');
+            scopeId=this._id(scopes);
+            d.operation='query sn_smart_asmt_m2m_instance_scope_item';
+            var mappings=new GlideRecordSecure('sn_smart_asmt_m2m_instance_scope_item');
+            mappings.addQuery('scope_item',scopeId);
+            mappings.orderBy('sys_id');
+            mappings.query();
+            while (mappings.next()) {
+                if (this._field(mappings,'scope_item')!==scopeId)
+                    this._stopInventory('Incorrect scope item on Smart Assessment mapping');
+                var linked=this._field(mappings,'assessment_instance');
+                if (!/^[a-f0-9]{32}$/.test(linked))
+                    this._stopInventory('Empty or invalid assessment_instance on scope item mapping');
+                if (!seen[linked]) {
+                    ids.push(linked);
+                    seen[linked]=ids.length;
+                }
+            }
+        }
+        if (!ids.length) this._stopInventory(scopeId ?
+            'No readable links from the matching scope items to Smart Assessment instances' :
+            'No readable links from questionnaire templates or scope items for this assessment');
+        return ids;
+    },
+
+    _collect: function (assessment) {
+        var d=this._inventory || {};
+        var ids=this._linkedInstances(assessment,d), questions=[];
+        for (var index=0;index&lt;ids.length;index++) {
+            d.link=index+1;
+            var id=ids[index];
+            var instance=this._read('sn_smart_asmt_instance',id), count=0;
+            d.operation='query sn_smart_asmt_question_instance';
+            var rows=new GlideRecordSecure('sn_smart_asmt_question_instance');
+            rows.addQuery('assessment_instance',id);
+            rows.orderBy('section_instance.order');
+            rows.orderBy('order');
+            rows.orderBy('sys_id');
+            rows.query();
+            while (true) {
+                d.operation='read the next question row';
+                d.question=0;
+                if (!rows.next()) break;
+                d.question=++count;
+                var def=this._read('sn_smart_asmt_question',this._field(rows,'assessment_question'));
+                if (!this._visible(rows,def)) continue;
+                var q=this._question(rows,def,id);
+                if (q.evidenceField) this._stopInventory('Additional evidence found in '+q.evidenceField);
+                var item={id:'Q'+(questions.length+1),domain:q.path[0],section:q.path.join(' / '),
+                    question:q.question,guidance:q.guidance,
+                    answer:Array.isArray(q.answer) &amp;&amp; q.answer.length===1 ? q.answer[0] : q.answer,
+                    rationale:q.rationale,required:this._yes(this._field(def,'mandatory')),visibility:'shown'};
+                if (q.state==='unanswered') { item.state=q.state; item.answer=null; }
+                // Explicit bands in the justification, never inferred from narrative.
+                var bands=/\[Likelihood=(L[1-5]),\s*Impact=(I[1-5])\]/i.exec(q.rationale);
+                if (bands) item.rating={likelihood:bands[1].toUpperCase(),impact:bands[2].toUpperCase()};
+                questions.push(item);
+            }
+            var total=this._field(instance,'total_questions_count');
+            if (!total.trim() || !isFinite(Number(total)))
+                this._stopInventory('Blank or invalid total_questions_count. Read '+count+' question rows');
+            if (!count || count!==Number(total))
+                this._stopInventory('Expected '+Number(total)+' question rows from total_questions_count, read '+count+' including hidden rows'+
+                    (count ? '' : '. No readable questions'));
+        }
+        if (!questions.length) {
+            var n=d.link;
+            d.link=0;
+            this._stopInventory('No visible questions across '+n+' linked instances');
+        }
+        return questions;
+    },
+
+    _execute: function (data,docs) {
+        var cap='107717ad002d45dcacb7ad7dbe570c66';
+        var result=sn_one_extend.OneExtendUtil.execute({mode:'sync',executionRequests:[{
+            capabilityId:cap,meta:{skillConfigId:'e756a71e2cce4b9fae728b3b887897ac'},
+            payload:{packet:JSON.stringify({assessment:data,documents:docs})}
+        }]});
+        var response=result &amp;&amp; result.capabilities &amp;&amp; result.capabilities[cap];
+        if (!response || response.status!=='success') throw Error('Skill unavailable');
+        var body=response.response;
+        for (var i=0;i&lt;5;i++) {
+            if (typeof body==='string') body=JSON.parse(body.trim());
+            else if (body &amp;&amp; body.model_output) body=body.model_output;
+            else break;
+        }
+        if (!body || !Array.isArray(body.results)) throw Error('Invalid skill response');
+        return JSON.stringify(body);
+    },
+
+    reviewAssessment: function (input) {
+        var stage='assessment access';
+        try {
+            if (!gs.hasRole('admin')) throw Error('Administrator required');
+            stage='IRA Analysis enablement';
+            if (gs.getProperty('x_snc_ira_analysis.enabled','false')!=='true') throw Error('Disabled');
+            stage='plain-text review instructions';
+            var instructions=String(input.instructions == null ? '' : input.instructions);
+            if (!instructions.trim() || instructions.length&gt;65000 || /^[a-f0-9]{32}$/i.test(instructions.trim()) ||
+                /^KB[0-9]+$/i.test(instructions.trim()) || (input.instructions &amp;&amp; typeof input.instructions.getUniqueValue==='function'))
+                throw Error('Supply review instructions as plain text');
+            stage='assessment access';
+            var row=this._read('sn_vdr_risk_asmt_internal_assessment',input.assessment);
+            stage='supplier, engagement and engagement.u_description field access';
+            var h=this._header(row);
+            var missing=[];
+            if (!h.supplier) missing.push('Supplier (vendor)');
+            if (!h.engagement) missing.push('Engagement (engagement)');
+            if (!h.description) missing.push('Service description (engagement.u_description)');
+            if (missing.length) return 'NOT REVIEWED. Missing fields: '+missing.join(', ');
+            var data={header:{supplier:h.supplier,relationship:h.engagement,service:h.description,tier:h.tier}};
+            stage='Smart Assessment inventory and responses';
+            this._inventory={operation:'collect questions'};
+            try {
+                data.questions=this._collect(row);
+            } catch (inventoryError) {
+                return this._inventoryMessage();
+            } finally {
+                this._inventory=null;
+            }
+            var docs={instructions:instructions}, keys=['checklist','matrix'];
+            for (var i=0;i&lt;keys.length;i++) {
+                stage=keys[i]+' article, publication and access';
+                var kb=this._read('kb_knowledge',input[ keys[i] ]);
+                var number=String(gs.getProperty('x_snc_ira_analysis.'+keys[i]+'_number','')).trim();
+                if (!number || this._field(kb,'number')!==number) throw Error('Check article number');
+                stage=keys[i]+' article format, HTML field, publication and read access';
+                var doc=this._article(kb);
+                docs[keys[i]]=doc.body;
+            }
+            stage='matrix and reference inventory';
+            if (!this.review(data,docs,'{}').ready) throw Error('Invalid references');
+            stage='IRA Quality Assurance execution and JSON response';
+            var raw=this._execute(data,docs);
+            stage='finding validation';
+            var review=this.review(data,docs,raw);
+            stage='HTML report length';
+            return this.render(data,review.results);
+        } catch (e) {
+            return 'NOT REVIEWED. Check '+stage+'. Manual review required.';
+        }
+    },
+
+    // Accept only a rectangular, unambiguous five-by-five Markdown grid.
+    matrix: function (body) {
+        var rows=body.split(/\r?\n/), grid={}, columns, n=0;
+        for (var i=0;i&lt;rows.length;i++) {
+            var line=rows[i].trim();
+            if (!/^\|/.test(line)) continue;
+            var cells=line.slice(1,-1).split('|').map(function (s) {return s.trim();});
+            if (cells[0]==='Likelihood' &amp;&amp; cells.length===6) {
+                if (columns || !/^\|(?:\s*:?-{3,}:?\s*\|){6}$/.test((rows[++i]||'').trim())) throw Error('Invalid matrix header');
+                columns=cells.slice(1);
+                if (columns.join(',')!=='I1,I2,I3,I4,I5') throw Error('Unknown impact scale');
+                continue;
+            }
+            if (!columns || !/^L\d+$/.test(cells[0])) continue;
+            if (!/\|$/.test(line) || cells.length!==6 || !/^L[1-5]$/.test(cells[0])) throw Error('Invalid matrix row');
+            for (var j=1;j&lt;6;j++) {
+                var key=cells[0]+'/'+columns[j-1];
+                if (grid[key] || !cells[j]) throw Error('Duplicate or blank matrix cell');
+                grid[key]=cells[j];
+                n++;
+            }
+        }
+        if (n!==25) throw Error('Matrix incomplete');
+        return grid;
+    },
+
+    // The skill must return a coverage entry even when there are no findings.
+    validate: function (questions, references, raw) {
+        var out={}, known={}, counts={}, entries;
+        questions.forEach(function(q){
+            if (!/^Q[1-9]\d*$/.test(q.id) || out[q.id]) throw Error('Invalid question inventory');
+            out[q.id]={manual:true,findings:[]};
+            known[q.id]=true;
+        });
+        if (!questions.length || !references.length) return out;
+        references.forEach(function(r){
+            if (!/^[A-Z][A-Z0-9_]+$/.test(r) || known[r]) throw Error('Invalid evidence inventory');
+            known[r]=true;
+        });
+        try {
+            var parsed=JSON.parse(raw);
+            entries=parsed.results;
+            if (!Array.isArray(entries) || Object.keys(parsed).length!==1) return out;
+        } catch (e) {return out;}
+        var invalid=false;
+        entries.forEach(function(r){
+            if (!r || typeof r.id!=='string' || !Object.prototype.hasOwnProperty.call(out,r.id)) invalid=true;
+            else counts[r.id]=(counts[r.id]||0)+1;
+        });
+        function prose(s){return typeof s==='string' &amp;&amp; s.trim().length&gt;0 &amp;&amp; s.length&lt;=700;}
+        entries.forEach(function(r){
+            if (!r || typeof r.id!=='string' || counts[r.id]!==1 || !Array.isArray(r.findings)) return;
+            var result=out[r.id];
+            result.manual=invalid || r.status!=='reviewed' || Object.keys(r).sort().join()!=='findings,id,status';
+            r.findings.forEach(function(f){
+                if (!f || Object.keys(f).sort().join()!=='basis,clarification,issue,kind' ||
+                    typeof f.kind!=='string' || !/^(incomplete|contradiction|insufficient_rationale|criteria_mismatch)$/.test(f.kind) ||
+                    !prose(f.issue) || !prose(f.clarification) || !Array.isArray(f.basis) || !f.basis.length ||
+                    !f.basis.every(function(b){return typeof b==='string' &amp;&amp; known[b]===true;}) ||
+                    (f.kind==='contradiction' &amp;&amp; !f.basis.some(function(b){return b!==r.id;}))) {
+                    result.manual=true;
+                } else result.findings.push(f);
+            });
+        });
+        return out;
+    },
+
+    review: function (data, docs, raw) {
+        var visible=data.questions.filter(function(q){return q.visibility!=='hidden';});
+        var grid, ids=[], ready=true;
+        if (data.header.service) ids.push('SERVICE_DESCRIPTION');
+        try {
+            ['checklist','matrix','instructions'].forEach(function(k){
+                if (!docs[k] || !docs[k].trim()) throw Error('Missing document');
+                docs[k].split(/\r?\n/).forEach(function(line){
+                    var match=/^(?:\| |#{1,6} |[- ]*)([A-Z]+\d+)\b/.exec(line);
+                    if (match &amp;&amp; !/^[IL]\d+$/.test(match[1])) ids.push(match[1]);
+                });
+            });
+            grid=this.matrix(docs.matrix);
+        } catch(e) { ready=false; }
+        var results=this.validate(visible,ready?ids:[],raw);
+        visible.forEach(function(q){
+            var r=results[q.id];
+            if (q.visibility!=='shown' || !q.domain || q.state==='unavailable') {
+                r.manual=true;
+                r.findings=[];
+                return;
+            }
+            if (q.state==='unanswered' &amp;&amp; q.required) {
+                r.findings=[{kind:'incomplete',basis:[q.id],issue:'Required response missing.',
+                    clarification:'Please provide a response to '+q.question}];
+            }
+            if (q.rating) {
+                var expected=grid &amp;&amp; grid[q.rating.likelihood+'/'+q.rating.impact];
+                var citation=/(?:^|\n)(?:\| |#{1,6} |[- ]*)M03\b/.test(docs.matrix) ? 'M03' :
+                    'Matrix '+q.rating.likelihood+'/'+q.rating.impact;
+                if (!expected || !q.answer) r.manual=true;
+                else if (expected!==q.answer) r.findings.push({kind:'criteria_mismatch',basis:[q.id,citation],
+                    issue:'The selected bands correspond to '+expected+' in the supplied matrix.',
+                    clarification:'Please confirm the selected likelihood, impact and resulting classification.'});
+            }
+        });
+        return {results:results, ready:ready};
+    },
+
+    render: function (data, results) {
+        function esc(value) {
+            return String(value == null ? 'Unavailable' : value).replace(/&amp;/g,'&amp;amp;').replace(/&lt;/g,'&amp;lt;')
+                .replace(/&gt;/g,'&amp;gt;').replace(/"/g,'&amp;quot;').replace(/'/g,'&amp;#39;').replace(/\r\n?|\n/g,'&lt;br&gt;');
+        }
+        var groups=[], h=data.header, html='&lt;h1&gt;Draft QA review&lt;/h1&gt;&lt;p&gt;Analyst verification required&lt;/p&gt;';
+        ['Supplier Name','Relationship ID','Service Description','Tier'].forEach(function(label,i){
+            html+='&lt;p&gt;&lt;strong&gt;'+label+'&lt;/strong&gt; '+esc([h.supplier,h.relationship,h.service,h.tier][i])+'&lt;/p&gt;';
+        });
+        html+='&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;No.&lt;/th&gt;&lt;th&gt;Risk Domain&lt;/th&gt;&lt;th&gt;As-Is Business Response&lt;/th&gt;&lt;th&gt;Identified Gaps/Issues&lt;/th&gt;&lt;th&gt;Questions for Business&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;';
+        data.questions.forEach(function(q){
+            if(q.visibility==='hidden') return;
+            var g=groups.filter(function(group){return group.name===q.domain;})[0];
+            if(!g){g={name:q.domain,answers:[],issues:[],asks:[]};groups.push(g);}
+            var r=results[q.id], prefix='&lt;strong&gt;'+esc(q.id)+'&lt;/strong&gt; ';
+            var answer=q.state==='unanswered'?'Unanswered':Array.isArray(q.answer)?q.answer.map(esc).join('&lt;br&gt;'):esc(q.answer);
+            g.answers.push(prefix+esc(q.question)+'&lt;br&gt;'+answer+(q.rationale?'&lt;br&gt;'+esc(q.rationale):''));
+            if(!r || r.manual || q.visibility!=='shown' || !q.domain) g.issues.push(prefix+'Manual review required');
+            else if(!r.findings.length) g.issues.push(prefix+'No issue identified from the supplied information.');
+            if(r) r.findings.forEach(function(f){
+                g.issues.push(prefix+esc(f.kind.replace(/_/g,' '))+' — '+esc(f.issue)+' ['+esc(f.basis.join(', '))+']');
+                g.asks.push(prefix+esc(f.clarification));
+            });
+        });
+        groups.forEach(function(g,index){
+            html+='&lt;tr&gt;&lt;td&gt;'+(index+1)+'&lt;/td&gt;&lt;td&gt;'+esc(g.name)+'&lt;/td&gt;&lt;td&gt;'+g.answers.join('&lt;hr&gt;')+'&lt;/td&gt;&lt;td&gt;'+
+                g.issues.join('&lt;hr&gt;')+'&lt;/td&gt;&lt;td&gt;'+(g.asks.join('&lt;hr&gt;')||'—')+'&lt;/td&gt;&lt;/tr&gt;';
+        });
+        html+='&lt;/tbody&gt;&lt;/table&gt;';
+        if (html.length&gt;65000) throw Error('Report exceeds configured output length. Manual review required.');
+        return html;
+    },
+    type:'IRAAnalysis'
+};
+]]&gt;&lt;/script&gt;
+        &lt;sys_class_name&gt;sys_script_include&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-12-30 00:45:46&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;796f35506b9a4977bf7087c969b6f0cf&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;IRAAnalysis&lt;/sys_name&gt;
+        &lt;sys_package display_value="IRA Analysis" source="x_snc_ira_analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="IRA Analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_script_include_796f35506b9a4977bf7087c969b6f0cf&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-12-30 00:45:46&lt;/sys_updated_on&gt;
+    &lt;/sys_script_include&gt;
+&lt;/record_update&gt;</payload>
+    <payload_hash>454094920</payload_hash>
+    <remote_update_set display_value="IRA Analysis - Smart Assessment scope item lookup">9800949622d14aeaa6b159046d4c6d66</remote_update_set>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 02:59:37</sys_created_on>
+    <sys_id>b933a653b7b54d0e9435943171c1afbd</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 02:59:37</sys_updated_on>
+    <sys_recorded_at>1a2ca09eca40000003</sys_recorded_at>
+    <table />
+    <target_name>IRAAnalysis</target_name>
+    <type>Script Include</type>
+    <update_domain>global</update_domain>
+    <update_guid>9831bdd7771841f3a8f1416526fcce32</update_guid>
+    <update_guid_history>9831bdd7771841f3a8f1416526fcce32:454094920</update_guid_history>
+    <update_set display_value="" />
+    <view />
+  </sys_update_xml>
+</unload>
