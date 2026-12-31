@@ -1,0 +1,478 @@
+<?xml version='1.0' encoding='utf-8'?>
+<unload unload_date="2026-12-31 04:31:02">
+  <sys_remote_update_set action="INSERT_OR_UPDATE">
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <application_name>IRA Analysis</application_name>
+    <application_scope>x_snc_ira_analysis</application_scope>
+    <application_version>0.0.1</application_version>
+    <collisions />
+    <commit_date />
+    <deleted />
+    <description>Size Workspace and standard form reports to 80 percent of the window. Preserve existing action layouts.</description>
+    <inserted />
+    <name>IRA Analysis - Responsive QA modal</name>
+    <origin_sys_id />
+    <parent display_value="" />
+    <release_date />
+    <remote_base_update_set display_value="" />
+    <remote_parent_id />
+    <remote_sys_id>75a7578a92ba4c72b4f96ad50476a90e</remote_sys_id>
+    <state>loaded</state>
+    <summary />
+    <sys_class_name>sys_remote_update_set</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 04:31:02</sys_created_on>
+    <sys_id>cf5c4396ad8447949726455fafb29944</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 04:31:02</sys_updated_on>
+    <update_set display_value="" />
+    <update_source display_value="" />
+    <updated />
+  </sys_remote_update_set>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <category>customer</category>
+    <comments />
+    <name>sys_ui_page_af7cebaf5fa140679a88d0b324c023df</name>
+    <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update table="sys_ui_page"&gt;
+    &lt;sys_ui_page action="INSERT_OR_UPDATE"&gt;
+        &lt;category&gt;general&lt;/category&gt;
+        &lt;client_script&gt;&lt;![CDATA[function runIraQaReview(frame) {
+    var embedded=frame &amp;&amp; frame.id==='ira-workspace-review';
+    var form=embedded?{
+        isNewRecord:function(){return false;},
+        getUniqueValue:function(){return new URLSearchParams(window.location.search).get('sysparm_assessment');},
+        addErrorMessage:function(message){frame.textContent=message;},
+        addInfoMessage:function(message){frame.textContent=message;}
+    }:g_form;
+    if (embedded &amp;&amp; !/^[a-f0-9]{32}$/.test(form.getUniqueValue())) {
+        frame.textContent='Open this review from a saved assessment.';
+        return false;
+    }
+    if (form.isNewRecord() || form.modified) {
+        form.addErrorMessage('Save your changes before running the QA review.');
+        return false;
+    }
+    if (runIraQaReview.pending) {
+        form.addInfoMessage('A QA review is already running. The report will open when it finishes.');
+        return false;
+    }
+    // Scoped form actions receive null window and document arguments.
+    var loading, pending=true, timer;
+    function modal(id,title,content,width) {
+        if (embedded) {
+            frame.innerHTML=content;
+            return {destroy:function(){frame.textContent='';}};
+        }
+        if (typeof GlideModal!=='function') throw Error('GlideModal unavailable');
+        var view=new GlideModal(id,false,width);
+        view.setTitle(title);
+        view.renderWithContent(content);
+        return view;
+    }
+    try {
+        loading=modal('ira_qa_progress','Assessment QA review',
+            '&lt;p role="status" style="padding:16px"&gt;Reviewing the saved assessment. The report will open when ready.&lt;/p&gt;',500);
+    } catch (e) {
+        form.addErrorMessage('The QA review dialog could not open. Check GlideModal availability on the standard form.');
+        return false;
+    }
+    runIraQaReview.pending=true;
+    var css=[
+        '.modal-dialog:has(#ira-qa-report){width:80vw!important;max-width:80vw!important;margin:10vh auto!important}',
+        '.modal-content:has(#ira-qa-report){height:80vh!important;display:flex;flex-direction:column}',
+        '.modal-body:has(#ira-qa-report){flex:1;min-height:0;overflow:auto}',
+        'body:has(#ira-workspace-review){margin:0;padding:0}',
+        '#ira-workspace-review{width:100%;height:100vh;padding:8px;box-sizing:border-box}',
+        '#ira-qa-report{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto minmax(0,1fr);height:100%;min-height:0}',
+        '#ira-qa-report .ira-status{grid-column:1/-1;grid-row:1}',
+        '#ira-qa-report input{align-self:center;margin:0 0 0 12px}',
+        '#ira-qa-report section{grid-column:1/-1;grid-row:3;min-width:0;min-height:0}',
+        '#ira-qa-report *{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}',
+        '#ira-qa-report th:first-child{width:5%} #ira-qa-report th:nth-child(2){width:14%} #ira-qa-report th:nth-child(3){width:32%} #ira-qa-report th:nth-child(4){width:25%} #ira-qa-report th:nth-child(5){width:24%}',
+        '@media(max-width:1150px){#ira-qa-report table tr&gt;*{padding:6px;font-size:13px}}',
+        '#ira-qa-report{background:white;color:#163349;font:14px/1.5 system-ui,sans-serif}',
+        '#ira-qa-report section{overflow:auto;padding:0 14px 14px;overscroll-behavior:contain}',
+        '#ira-qa-report .ira-status{background:#eef7f5;color:#154d47;padding:12px}',
+        '#ira-qa-report label{cursor:pointer;padding:10px}',
+        '#ira-qa-report section p{margin:8px 0} #ira-qa-report section p strong{display:inline-block;width:min(162px,100%)}',
+        '#ira-qa-report table{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;margin-top:18px;font:inherit;color:inherit}',
+        '#ira-qa-report th,#ira-qa-report td{padding:9px;vertical-align:top;border-right:1px solid #dbe5e9;border-bottom:1px solid #dbe5e9;text-align:left;overflow-wrap:anywhere}',
+        '#ira-qa-report th{position:sticky;top:0;background:#23485e;color:white;z-index:1} #ira-qa-report tr:nth-child(even) td{background:#f6f9fb}',
+        '#ira-qa-report td:first-child{width:5%} #ira-qa-report td:nth-child(2){width:14%;font-weight:600} #ira-qa-report td:nth-child(3){width:33%} #ira-qa-report td:nth-child(4){width:25%}',
+        '#ira-qa-report td strong{color:#016859} #ira-qa-report hr{margin:12px 0;border:0;border-top:1px solid #cbd8df}',
+        '#ira-qa-report .ira-flag{background:#fff0ce;color:#764106;padding:2px 5px;border-radius:3px} #ira-qa-report input:checked ~ section tr.ira-clear{display:none}'
+    ].join('\n');
+    // Only unwrap a transport layer when the opening report tag itself is escaped.
+    // Escaped text inside a normal report must remain text.
+    function unwrap(s) {
+        return s.replace(/&amp;(lt|gt|quot|apos|amp|#0*60|#0*62|#0*34|#0*39|#0*38|#x0*(?:3c|3e|22|27|26));/gi,function(_,key){
+            if (key.charAt(0)!=='#') return {lt:'&lt;',gt:'&gt;',amp:'&amp;',quot:'"',apos:"'"}[key.toLowerCase()];
+            return String.fromCharCode(parseInt(key.slice(1),key.charAt(1).toLowerCase()==='x'?16:10));
+        });
+    }
+    function finish(value) {
+        if (!pending) return;
+        pending=false;
+        clearTimeout(timer);
+        runIraQaReview.pending=false;
+        try { loading.destroy(); } catch (closed) { /* Already dismissed. */ }
+        try {
+            var result=typeof value==='string'?value.trim():value;
+            if (typeof result==='string' &amp;&amp; /^\{\s*&amp;(?:quot|#34|#x22);/i.test(result)) result=unwrap(result);
+            for (var layer=0;layer&lt;2 &amp;&amp; typeof result==='string' &amp;&amp; /^[{"]/.test(result);layer++)
+                result=JSON.parse(result);
+            if (typeof result==='string' &amp;&amp; /^[&lt;&amp;]/.test(result)) result={report:result};
+            if (!result || typeof result==='string') {
+                form.addErrorMessage(String(result || 'No response was received. Check your access and try again.')
+                    .replace(/&amp;/g,'&amp;amp;').replace(/&lt;/g,'&amp;lt;').replace(/&gt;/g,'&amp;gt;'));
+                return;
+            }
+            var html=typeof result.report==='string'?result.report.trim():'';
+            for (var i=0;i&lt;2 &amp;&amp; html.charAt(0)==='&amp;';i++) html=unwrap(html);
+            // Accept only the fixed, attribute-free markup emitted by IRAAnalysis.render.
+            if (html.indexOf('&lt;h1&gt;')!==0 || html.replace(/&lt;\/?(?:h1|p|strong|br|hr|table|thead|tbody|tr|th|td)&gt;/g,'').indexOf('&lt;')!==-1 ||
+                !/&lt;\/table&gt;$/.test(html)) throw Error('Unexpected report');
+            var affected=0, total=0, domains=0;
+            // Only server-generated, escaped report cells reach this point.
+            html=html.replace(/^&lt;h1&gt;[^&lt;]*&lt;\/h1&gt;/,'').replace(/&lt;tr&gt;&lt;td&gt;([\s\S]*?)&lt;\/td&gt;&lt;\/tr&gt;/g,function(_,body){
+                var cells=body.split('&lt;/td&gt;&lt;td&gt;');
+                if (cells.length!==5) throw Error('Unexpected row');
+                domains++;
+                total+=(cells[2].match(/&lt;strong&gt;/g)||[]).length;
+                var flagged=false;
+                cells[3]=cells[3].replace(/&lt;strong&gt;([^&lt;]*)&lt;\/strong&gt;(?!\s*No issue identified)/g,function(match,id){
+                    flagged=true;
+                    return '&lt;strong class="ira-flag"&gt;'+id+'&lt;/strong&gt;';
+                });
+                if (flagged) affected++;
+                return (flagged?'&lt;tr&gt;':'&lt;tr class="ira-clear"&gt;')+'&lt;td&gt;'+cells.join('&lt;/td&gt;&lt;td&gt;')+'&lt;/td&gt;&lt;/tr&gt;';
+            });
+            if (!domains) throw Error('Empty report');
+            var summary=total+' questions · '+domains+' domains · '+affected+' domains requiring attention';
+            var filter=affected &amp;&amp; affected&lt;domains?
+                '&lt;input type="checkbox" id="ira-only-flags"&gt;&lt;label for="ira-only-flags"&gt;Show flagged domains only&lt;/label&gt;':'';
+            var number=String(result.number||'').replace(/[^A-Za-z0-9_-]/g,'');
+            modal('ira_qa_result',(number?number+' · ':'')+'Draft QA review',
+                '&lt;div id="ira-qa-report"&gt;&lt;style&gt;'+css+'&lt;/style&gt;&lt;div class="ira-status"&gt;'+summary+'&lt;/div&gt;'+filter+
+                '&lt;section tabindex="0" aria-label="Quality assurance report"&gt;'+html+'&lt;/section&gt;&lt;/div&gt;',1200);
+        } catch (error) {
+            form.addErrorMessage('The QA report could not be displayed. Check the review output before retrying.');
+        }
+    }
+    timer=setTimeout(function(){finish('The review timed out. Check its status before retrying.');},130000);
+    try {
+        var request=new GlideAjax('x_snc_ira_analysis.IRAReviewAjax');
+        request.addParam('sysparm_name','review');
+        request.addParam('sysparm_assessment',form.getUniqueValue());
+        request.getXMLAnswer(finish);
+    } catch (error) {
+        finish('The review could not start. Check your access and try again.');
+    }
+    return false;
+}
+
+// The workspace UI Page runs the same renderer in its own frame.
+if (typeof document!=='undefined' &amp;&amp; document &amp;&amp; typeof window!=='undefined' &amp;&amp; window &amp;&amp; window.self!==window.top) {
+    function startIraFrame() {
+        var root=document.getElementById('ira-workspace-review');
+        if (root &amp;&amp; !root.getAttribute('data-started')) {
+            root.setAttribute('data-started','true');
+            runIraQaReview(root);
+        }
+    }
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',startIraFrame);
+    else startIraFrame();
+}
+]]&gt;&lt;/client_script&gt;
+        &lt;description/&gt;
+        &lt;direct&gt;false&lt;/direct&gt;
+        &lt;endpoint&gt;x_snc_ira_analysis_ira_qa_report.do&lt;/endpoint&gt;
+        &lt;html&gt;&lt;![CDATA[
+&lt;j:jelly xmlns:j="jelly:core" xmlns:g="glide"&gt;
+  &lt;main id="ira-workspace-review" role="status"&gt;Loading assessment review...&lt;/main&gt;
+&lt;/j:jelly&gt;]]&gt;&lt;/html&gt;
+        &lt;name&gt;ira_qa_report&lt;/name&gt;
+        &lt;processing_script/&gt;
+        &lt;sys_class_name&gt;sys_ui_page&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-12-30 01:57:27&lt;/sys_created_on&gt;
+        &lt;sys_id&gt;af7cebaf5fa140679a88d0b324c023df&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;ira_qa_report&lt;/sys_name&gt;
+        &lt;sys_package display_value="IRA Analysis" source="x_snc_ira_analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="IRA Analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ui_page_af7cebaf5fa140679a88d0b324c023df&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-12-30 01:57:27&lt;/sys_updated_on&gt;
+    &lt;/sys_ui_page&gt;
+&lt;/record_update&gt;</payload>
+    <payload_hash>-1276341448</payload_hash>
+    <remote_update_set display_value="IRA Analysis - Responsive QA modal">cf5c4396ad8447949726455fafb29944</remote_update_set>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 04:31:02</sys_created_on>
+    <sys_id>df799d5efcc646ceb82eb62158f45a81</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 04:31:02</sys_updated_on>
+    <sys_recorded_at>1a2ca5d9c530000001</sys_recorded_at>
+    <table />
+    <target_name>ira_qa_report</target_name>
+    <type>UI Page</type>
+    <update_domain>global</update_domain>
+    <update_guid>97e4b341ed0e4748bc37055e7dcd806b</update_guid>
+    <update_guid_history>97e4b341ed0e4748bc37055e7dcd806b:-1276341448</update_guid_history>
+    <update_set display_value="" />
+    <view />
+  </sys_update_xml>
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="IRA Analysis">7bcaf9f0ff9644ad88c507701104134c</application>
+    <category>customer</category>
+    <comments />
+    <name>sys_ui_action_eef91b5d9f0346009f3b04d5efcd0d9a</name>
+    <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_action"&gt;
+    &lt;sys_ui_action action="INSERT_OR_UPDATE"&gt;
+        &lt;action_name&gt;x_snc_ira_analysis_review&lt;/action_name&gt;
+        &lt;active&gt;true&lt;/active&gt;
+        &lt;client&gt;true&lt;/client&gt;
+        &lt;client_script_v2&gt;&lt;![CDATA[function onClick(g_form) {
+    var id = g_form.getUniqueValue();
+    if (g_form.isNewRecord() || g_form.modified || !/^[a-f0-9]{32}$/.test(id)) {
+        g_form.addErrorMessage('Save your changes before running the QA review.');
+        return;
+    }
+    g_modal.showFrame({
+        title: 'Assessment QA review',
+        url: '/x_snc_ira_analysis_ira_qa_report.do?sysparm_assessment=' + id,
+        modalWidth: '80%',
+        modalHeight: '80vh',
+        height: '100%',
+        showClose: true
+    });
+}
+]]&gt;&lt;/client_script_v2&gt;
+        &lt;comments/&gt;
+        &lt;condition&gt;gs.hasRole('admin') &amp;amp;&amp;amp; gs.getProperty('x_snc_ira_analysis.enabled','false') == 'true'&lt;/condition&gt;
+        &lt;form_action&gt;true&lt;/form_action&gt;
+        &lt;form_button&gt;true&lt;/form_button&gt;
+        &lt;form_button_icon/&gt;
+        &lt;form_button_v2&gt;true&lt;/form_button_v2&gt;
+        &lt;form_context_menu&gt;false&lt;/form_context_menu&gt;
+        &lt;form_link&gt;false&lt;/form_link&gt;
+        &lt;form_menu_button_v2&gt;false&lt;/form_menu_button_v2&gt;
+        &lt;form_style&gt;primary&lt;/form_style&gt;
+        &lt;format_for_configurable_workspace&gt;true&lt;/format_for_configurable_workspace&gt;
+        &lt;hint&gt;Review this saved assessment against the published QA references&lt;/hint&gt;
+        &lt;isolate_script&gt;false&lt;/isolate_script&gt;
+        &lt;list_action&gt;false&lt;/list_action&gt;
+        &lt;list_banner_button&gt;false&lt;/list_banner_button&gt;
+        &lt;list_button&gt;false&lt;/list_button&gt;
+        &lt;list_button_icon/&gt;
+        &lt;list_choice&gt;false&lt;/list_choice&gt;
+        &lt;list_context_menu&gt;false&lt;/list_context_menu&gt;
+        &lt;list_link&gt;false&lt;/list_link&gt;
+        &lt;list_save_with_form_button&gt;false&lt;/list_save_with_form_button&gt;
+        &lt;list_style/&gt;
+        &lt;messages/&gt;
+        &lt;name&gt;Run QA review&lt;/name&gt;
+        &lt;onclick&gt;runIraQaReview()&lt;/onclick&gt;
+        &lt;order&gt;55&lt;/order&gt;
+        &lt;script&gt;&lt;![CDATA[function runIraQaReview(frame) {
+    var embedded=frame &amp;&amp; frame.id==='ira-workspace-review';
+    var form=embedded?{
+        isNewRecord:function(){return false;},
+        getUniqueValue:function(){return new URLSearchParams(window.location.search).get('sysparm_assessment');},
+        addErrorMessage:function(message){frame.textContent=message;},
+        addInfoMessage:function(message){frame.textContent=message;}
+    }:g_form;
+    if (embedded &amp;&amp; !/^[a-f0-9]{32}$/.test(form.getUniqueValue())) {
+        frame.textContent='Open this review from a saved assessment.';
+        return false;
+    }
+    if (form.isNewRecord() || form.modified) {
+        form.addErrorMessage('Save your changes before running the QA review.');
+        return false;
+    }
+    if (runIraQaReview.pending) {
+        form.addInfoMessage('A QA review is already running. The report will open when it finishes.');
+        return false;
+    }
+    // Scoped form actions receive null window and document arguments.
+    var loading, pending=true, timer;
+    function modal(id,title,content,width) {
+        if (embedded) {
+            frame.innerHTML=content;
+            return {destroy:function(){frame.textContent='';}};
+        }
+        if (typeof GlideModal!=='function') throw Error('GlideModal unavailable');
+        var view=new GlideModal(id,false,width);
+        view.setTitle(title);
+        view.renderWithContent(content);
+        return view;
+    }
+    try {
+        loading=modal('ira_qa_progress','Assessment QA review',
+            '&lt;p role="status" style="padding:16px"&gt;Reviewing the saved assessment. The report will open when ready.&lt;/p&gt;',500);
+    } catch (e) {
+        form.addErrorMessage('The QA review dialog could not open. Check GlideModal availability on the standard form.');
+        return false;
+    }
+    runIraQaReview.pending=true;
+    var css=[
+        '.modal-dialog:has(#ira-qa-report){width:80vw!important;max-width:80vw!important;margin:10vh auto!important}',
+        '.modal-content:has(#ira-qa-report){height:80vh!important;display:flex;flex-direction:column}',
+        '.modal-body:has(#ira-qa-report){flex:1;min-height:0;overflow:auto}',
+        'body:has(#ira-workspace-review){margin:0;padding:0}',
+        '#ira-workspace-review{width:100%;height:100vh;padding:8px;box-sizing:border-box}',
+        '#ira-qa-report{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto minmax(0,1fr);height:100%;min-height:0}',
+        '#ira-qa-report .ira-status{grid-column:1/-1;grid-row:1}',
+        '#ira-qa-report input{align-self:center;margin:0 0 0 12px}',
+        '#ira-qa-report section{grid-column:1/-1;grid-row:3;min-width:0;min-height:0}',
+        '#ira-qa-report *{box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}',
+        '#ira-qa-report th:first-child{width:5%} #ira-qa-report th:nth-child(2){width:14%} #ira-qa-report th:nth-child(3){width:32%} #ira-qa-report th:nth-child(4){width:25%} #ira-qa-report th:nth-child(5){width:24%}',
+        '@media(max-width:1150px){#ira-qa-report table tr&gt;*{padding:6px;font-size:13px}}',
+        '#ira-qa-report{background:white;color:#163349;font:14px/1.5 system-ui,sans-serif}',
+        '#ira-qa-report section{overflow:auto;padding:0 14px 14px;overscroll-behavior:contain}',
+        '#ira-qa-report .ira-status{background:#eef7f5;color:#154d47;padding:12px}',
+        '#ira-qa-report label{cursor:pointer;padding:10px}',
+        '#ira-qa-report section p{margin:8px 0} #ira-qa-report section p strong{display:inline-block;width:min(162px,100%)}',
+        '#ira-qa-report table{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;margin-top:18px;font:inherit;color:inherit}',
+        '#ira-qa-report th,#ira-qa-report td{padding:9px;vertical-align:top;border-right:1px solid #dbe5e9;border-bottom:1px solid #dbe5e9;text-align:left;overflow-wrap:anywhere}',
+        '#ira-qa-report th{position:sticky;top:0;background:#23485e;color:white;z-index:1} #ira-qa-report tr:nth-child(even) td{background:#f6f9fb}',
+        '#ira-qa-report td:first-child{width:5%} #ira-qa-report td:nth-child(2){width:14%;font-weight:600} #ira-qa-report td:nth-child(3){width:33%} #ira-qa-report td:nth-child(4){width:25%}',
+        '#ira-qa-report td strong{color:#016859} #ira-qa-report hr{margin:12px 0;border:0;border-top:1px solid #cbd8df}',
+        '#ira-qa-report .ira-flag{background:#fff0ce;color:#764106;padding:2px 5px;border-radius:3px} #ira-qa-report input:checked ~ section tr.ira-clear{display:none}'
+    ].join('\n');
+    // Only unwrap a transport layer when the opening report tag itself is escaped.
+    // Escaped text inside a normal report must remain text.
+    function unwrap(s) {
+        return s.replace(/&amp;(lt|gt|quot|apos|amp|#0*60|#0*62|#0*34|#0*39|#0*38|#x0*(?:3c|3e|22|27|26));/gi,function(_,key){
+            if (key.charAt(0)!=='#') return {lt:'&lt;',gt:'&gt;',amp:'&amp;',quot:'"',apos:"'"}[key.toLowerCase()];
+            return String.fromCharCode(parseInt(key.slice(1),key.charAt(1).toLowerCase()==='x'?16:10));
+        });
+    }
+    function finish(value) {
+        if (!pending) return;
+        pending=false;
+        clearTimeout(timer);
+        runIraQaReview.pending=false;
+        try { loading.destroy(); } catch (closed) { /* Already dismissed. */ }
+        try {
+            var result=typeof value==='string'?value.trim():value;
+            if (typeof result==='string' &amp;&amp; /^\{\s*&amp;(?:quot|#34|#x22);/i.test(result)) result=unwrap(result);
+            for (var layer=0;layer&lt;2 &amp;&amp; typeof result==='string' &amp;&amp; /^[{"]/.test(result);layer++)
+                result=JSON.parse(result);
+            if (typeof result==='string' &amp;&amp; /^[&lt;&amp;]/.test(result)) result={report:result};
+            if (!result || typeof result==='string') {
+                form.addErrorMessage(String(result || 'No response was received. Check your access and try again.')
+                    .replace(/&amp;/g,'&amp;amp;').replace(/&lt;/g,'&amp;lt;').replace(/&gt;/g,'&amp;gt;'));
+                return;
+            }
+            var html=typeof result.report==='string'?result.report.trim():'';
+            for (var i=0;i&lt;2 &amp;&amp; html.charAt(0)==='&amp;';i++) html=unwrap(html);
+            // Accept only the fixed, attribute-free markup emitted by IRAAnalysis.render.
+            if (html.indexOf('&lt;h1&gt;')!==0 || html.replace(/&lt;\/?(?:h1|p|strong|br|hr|table|thead|tbody|tr|th|td)&gt;/g,'').indexOf('&lt;')!==-1 ||
+                !/&lt;\/table&gt;$/.test(html)) throw Error('Unexpected report');
+            var affected=0, total=0, domains=0;
+            // Only server-generated, escaped report cells reach this point.
+            html=html.replace(/^&lt;h1&gt;[^&lt;]*&lt;\/h1&gt;/,'').replace(/&lt;tr&gt;&lt;td&gt;([\s\S]*?)&lt;\/td&gt;&lt;\/tr&gt;/g,function(_,body){
+                var cells=body.split('&lt;/td&gt;&lt;td&gt;');
+                if (cells.length!==5) throw Error('Unexpected row');
+                domains++;
+                total+=(cells[2].match(/&lt;strong&gt;/g)||[]).length;
+                var flagged=false;
+                cells[3]=cells[3].replace(/&lt;strong&gt;([^&lt;]*)&lt;\/strong&gt;(?!\s*No issue identified)/g,function(match,id){
+                    flagged=true;
+                    return '&lt;strong class="ira-flag"&gt;'+id+'&lt;/strong&gt;';
+                });
+                if (flagged) affected++;
+                return (flagged?'&lt;tr&gt;':'&lt;tr class="ira-clear"&gt;')+'&lt;td&gt;'+cells.join('&lt;/td&gt;&lt;td&gt;')+'&lt;/td&gt;&lt;/tr&gt;';
+            });
+            if (!domains) throw Error('Empty report');
+            var summary=total+' questions · '+domains+' domains · '+affected+' domains requiring attention';
+            var filter=affected &amp;&amp; affected&lt;domains?
+                '&lt;input type="checkbox" id="ira-only-flags"&gt;&lt;label for="ira-only-flags"&gt;Show flagged domains only&lt;/label&gt;':'';
+            var number=String(result.number||'').replace(/[^A-Za-z0-9_-]/g,'');
+            modal('ira_qa_result',(number?number+' · ':'')+'Draft QA review',
+                '&lt;div id="ira-qa-report"&gt;&lt;style&gt;'+css+'&lt;/style&gt;&lt;div class="ira-status"&gt;'+summary+'&lt;/div&gt;'+filter+
+                '&lt;section tabindex="0" aria-label="Quality assurance report"&gt;'+html+'&lt;/section&gt;&lt;/div&gt;',1200);
+        } catch (error) {
+            form.addErrorMessage('The QA report could not be displayed. Check the review output before retrying.');
+        }
+    }
+    timer=setTimeout(function(){finish('The review timed out. Check its status before retrying.');},130000);
+    try {
+        var request=new GlideAjax('x_snc_ira_analysis.IRAReviewAjax');
+        request.addParam('sysparm_name','review');
+        request.addParam('sysparm_assessment',form.getUniqueValue());
+        request.getXMLAnswer(finish);
+    } catch (error) {
+        finish('The review could not start. Check your access and try again.');
+    }
+    return false;
+}
+
+// The workspace UI Page runs the same renderer in its own frame.
+if (typeof document!=='undefined' &amp;&amp; document &amp;&amp; typeof window!=='undefined' &amp;&amp; window &amp;&amp; window.self!==window.top) {
+    function startIraFrame() {
+        var root=document.getElementById('ira-workspace-review');
+        if (root &amp;&amp; !root.getAttribute('data-started')) {
+            root.setAttribute('data-started','true');
+            runIraQaReview(root);
+        }
+    }
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',startIraFrame);
+    else startIraFrame();
+}
+]]&gt;&lt;/script&gt;
+        &lt;show_form_icon_only&gt;false&lt;/show_form_icon_only&gt;
+        &lt;show_insert&gt;false&lt;/show_insert&gt;
+        &lt;show_list_icon_only&gt;false&lt;/show_list_icon_only&gt;
+        &lt;show_multiple_update&gt;false&lt;/show_multiple_update&gt;
+        &lt;show_query&gt;false&lt;/show_query&gt;
+        &lt;show_update&gt;true&lt;/show_update&gt;
+        &lt;sys_class_name&gt;sys_ui_action&lt;/sys_class_name&gt;
+        &lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;
+        &lt;sys_created_on&gt;2026-12-30 01:09:22&lt;/sys_created_on&gt;
+        &lt;sys_domain&gt;global&lt;/sys_domain&gt;
+        &lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;
+        &lt;sys_id&gt;eef91b5d9f0346009f3b04d5efcd0d9a&lt;/sys_id&gt;
+        &lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;
+        &lt;sys_name&gt;Run QA review&lt;/sys_name&gt;
+        &lt;sys_overrides/&gt;
+        &lt;sys_package display_value="IRA Analysis" source="x_snc_ira_analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_package&gt;
+        &lt;sys_policy/&gt;
+        &lt;sys_scope display_value="IRA Analysis"&gt;7bcaf9f0ff9644ad88c507701104134c&lt;/sys_scope&gt;
+        &lt;sys_update_name&gt;sys_ui_action_eef91b5d9f0346009f3b04d5efcd0d9a&lt;/sys_update_name&gt;
+        &lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;
+        &lt;sys_updated_on&gt;2026-12-30 01:09:22&lt;/sys_updated_on&gt;
+        &lt;table&gt;sn_vdr_risk_asmt_internal_assessment&lt;/table&gt;
+        &lt;ui11_compatible&gt;true&lt;/ui11_compatible&gt;
+        &lt;ui16_compatible&gt;true&lt;/ui16_compatible&gt;
+    &lt;/sys_ui_action&gt;
+&lt;/record_update&gt;</payload>
+    <payload_hash>-956995857</payload_hash>
+    <remote_update_set display_value="IRA Analysis - Responsive QA modal">cf5c4396ad8447949726455fafb29944</remote_update_set>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-12-31 04:31:02</sys_created_on>
+    <sys_id>ea130aef19e14636b89548f77434f61b</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-12-31 04:31:02</sys_updated_on>
+    <sys_recorded_at>1a2ca5d9c530000002</sys_recorded_at>
+    <table />
+    <target_name>Run QA review</target_name>
+    <type>UI Action</type>
+    <update_domain>global</update_domain>
+    <update_guid>7cc4a04374f3486898d1d6684424076c</update_guid>
+    <update_guid_history>7cc4a04374f3486898d1d6684424076c:-956995857</update_guid_history>
+    <update_set display_value="" />
+    <view />
+  </sys_update_xml>
+</unload>
